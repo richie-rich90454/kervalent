@@ -1,0 +1,49 @@
+{
+  "tested": "2026-12-26",
+  "platform": "Windows 11",
+  "browser": "Chrome 159.0.8154.113",
+  "webgl": {
+    "context": true,
+    "debugRendererInfo": true,
+    "renderer": "ANGLE (Intel), Direct3D 11"
+  },
+  "scenario": {
+    "mode": "Sandbox",
+    "seed": 721,
+    "islands": 48,
+    "towns": 120,
+    "weather": 0.62
+  },
+  "viewport": {
+    "width": 1120,
+    "height": 700
+  },
+  "durationSeconds": 300,
+  "sampleSeconds": 10,
+  "averageFps": 60,
+  "metric": "requestAnimationFrame callback cadence, not display-presented frames",
+  "totalFrames": 18000,
+  "framesPerWindow": {
+    "minimum": 599,
+    "maximum": 600
+  },
+  "p95FrameMs": {
+    "minimum": 17.2,
+    "maximum": 17.5
+  },
+  "jsHeapMiB": {
+    "first": 45.2,
+    "last": 45.2,
+    "minimum": 45.2,
+    "maximum": 45.2
+  },
+  "thresholds": {
+    "minimumFramesPerWindow": 590,
+    "minimumAverageFps": 59.9,
+    "maximumP95FrameMs": 18,
+    "maximumHeapGrowthMiB": 10
+  },
+  "errors": [],
+  "result": "callback cadence and JavaScript heap thresholds pass",
+  "limitations": "One headless Windows host and one sandbox. This does not establish performance on other hardware or physical tablets."
+}

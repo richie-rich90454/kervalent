@@ -2,6 +2,7 @@ import { firefox, webkit, chromium } from 'playwright'
 import { launchChromium } from './chromium.mjs'
 import { pathToFileURL } from 'node:url'
 import { mkdirSync, writeFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
 mkdirSync('tmp', { recursive: true })
 const result = {}
 for (const engine of [firefox, webkit, chromium]) {
@@ -19,6 +20,9 @@ for (const engine of [firefox, webkit, chromium]) {
     p.setDefaultTimeout(18000)
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
+    p.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text())
+    })
     await p.goto(pathToFileURL('dist/Kervalent.html').href)
     await p.waitForTimeout(1200)
     if (await p.locator('#pause').count()) {
@@ -37,3 +41,10 @@ for (const engine of [firefox, webkit, chromium]) {
 }
 console.log(result)
 writeFileSync('tmp/ports.json', JSON.stringify(result, null, 2))
+for (const engine of ['firefox', 'webkit', 'chromium']) {
+  const check = result[engine]
+  assert(check, engine + ' did not run')
+  assert(!check.failed, engine + ' failed: ' + check.failed)
+  assert.equal(check.anchored, true, engine + ' did not anchor an island')
+  assert.deepEqual(check.errors, [], engine + ' reported browser errors')
+}

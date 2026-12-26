@@ -23,10 +23,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:slice
       - run: npm run browser
       - run: npm run test:campaign
+      - run: npm run test:ports
       - run: npm run audit-site
       - run: npm run build
       - uses: actions/upload-artifact@v7

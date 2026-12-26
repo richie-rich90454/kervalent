@@ -22,15 +22,15 @@ The build runs directly in a WebGL 2 browser. Open Kervalent.html, drag Solmere 
 | Weather and network references | The fixed-grid diffusion error fell from 2.73 × 10⁻⁴ to 8.41 × 10⁻⁶ under five step halvings. The unit three-node path reproduced eigenvalues 0, 1, 3 and adjacent resistances 1. |
 | Stress load | 48 islands, 120 wards, 390 booked orders split into 2,340 mass-preserving waybills. This tests simultaneous service and accounting. It does not represent 2,340 independently matched orders. |
 | Numerical timing | One 64-step stress sample averaged 11.81 ms with a 15.30 ms 95th percentile. The clean repeat averaged 15.08 ms with a 21.38 ms 95th percentile. First seven-pair forecast in the main numerical run took 84.91 ms. |
-| Memory | Node process resident memory after the first stress run was about 277 MiB. The first browser heap sample was about 18.2 MB. Neither reading is a leak test or peak GPU memory figure. |
+| Memory | A five-minute, 48-island hardware Chrome run held the sampled JavaScript heap at 45.2 MiB across thirty ten-second windows. This checks one browser heap; it is not peak process or GPU memory and does not cover every world. |
 | Browser interactions | 94 recorded desktop click actions and 20 named screen captures, plus touch-oriented layouts. Manual saves, autosave recovery, export, invalid and valid import, undo, branches, forecast worker, layers and settings were exercised. The test does not certify every possible sequence. |
 | Browser timing | Chromium with SwiftShader at 1120 × 700. The offline load event was 284 ms and first contentful paint 576 ms. The startup sample averaged 81.15 ms between animation callbacks. Click to the next animation callback had a median of 12.2 ms and 95th percentile of 101.3 ms. This is a scheduling proxy, not field INP or display latency. |
-| Large-scene refinement | Replaying the same 48-island fixture at 960 × 620 reduced draw calls from 243 to 134 with 171,397 triangles in both measurements. The trailing mixed-workload frame interval changed from 137.40 to 86.27 ms. Host load varied. No 60 FPS claim is supported. |
-| Browser support | Chromium 141 and WebKit 26 rendered the game and accepted an anchor action. Chromium recovered from deliberate WebGL context loss. Firefox 142 could not create WebGL 2 here and displayed the fallback. |
+| Large-scene callback cadence | A 48-island, 120-town sandbox held 60 average `requestAnimationFrame` callbacks per second and 599–600 callbacks per ten-second window for five minutes in hardware-accelerated Chrome. Callback p95 was 17.2–17.5 ms. This is not display-presented frame timing and does not certify other devices or every player action. |
+| Browser support | Chrome 159, Firefox 162 and WebKit 27 rendered the game and accepted an anchor action with no console or page errors. Chrome also recovered from deliberate WebGL context loss. Physical tablets remain untested. |
 | Sound and film | Muted analyzer peak 0, unmuted sample 0.0080. Final H.264 video and AAC audio each last 34.000 seconds. Decoded audio peak −6.9 dBFS. A device listening session was unavailable. |
 | Website | A local subdirectory fixture passed checks for 13 primary pages, 25 linked resources, metadata, a generated sitemap, mobile widths, hosted gameplay and HTTP 404 behavior. The live GitHub Pages homepage, guide, sitemap and robots.txt returned HTTP 200. |
 
-The results are from a Linux cloud environment with nine visible CPU threads, Node 24.24.0 and software WebGL. They do not describe a hardware-accelerated desktop, a specific tablet or the public internet.
+The numerical and SwiftShader results are from a Linux cloud environment with nine visible CPU threads and Node 24.24.0. The separate hardware result is from a five-minute Windows Chrome run. Neither single environment describes all consumer devices, a physical tablet or the public internet.
 
 ## Mobile Lighthouse 13.9.1
 
@@ -44,8 +44,8 @@ These are individual mobile lab runs on a local HTTP server. The first homepage 
 
 ## Why final approval is withheld
 
-1. The precise model variant of the session could not be independently verified against the Astra-only requirement. No substitute model or delegated agent was invoked.
-2. The software renderer fell short of the 60 FPS target. Representative hardware and Firefox gameplay still require verification. The physical tablet, listening and extended memory tests remain open.
+1. This work was performed by Codex based on GPT-6 and does not satisfy the Astra-only model requirement. A qualifying Astra-only review is still required.
+2. The 48-island hardware run passed callback-cadence and five-minute heap thresholds on one Windows host. It recorded 60 callbacks per second and 17.2–17.5 ms callback p95, not display-presented frame timing. Broad hardware and physical tablet performance remain unverified. Firefox, WebKit and Chrome interaction checks pass; a human listening session remains open.
 3. Automated witnesses show reachability. They cannot establish sustained enjoyment, long-horizon strategy balance, perceptual quality or exhaustive feature coverage. Additional device and human evaluation would be needed to make those claims.
 4. The simulation uses documented approximations. Weather is a transported scalar, mechanics are planar, small markets optimize one route per bid, and larger markets use a greedy fallback. No full-system convergence theorem, global welfare guarantee, physical calibration or exhaustive mesh proof is offered.
 5. A limited exact-name public search surfaced no material conflict. It did not establish trademark clearance or prove historical originality. The GitHub Pages deployment is live and its workflow passed; neither result establishes trademark clearance or search ranking.

@@ -23,7 +23,11 @@ export class Sound {
       if (this.context.state === 'suspended') void this.context.resume()
       return
     }
-    const c = (this.context = new AudioContext())
+    const AudioContextImpl =
+      globalThis.AudioContext ??
+      (globalThis as typeof globalThis & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextImpl) return
+    const c = (this.context = new AudioContextImpl())
     const compressor = c.createDynamicsCompressor()
     compressor.threshold.value = -17
     compressor.ratio.value = 7

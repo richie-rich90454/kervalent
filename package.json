@@ -24,6 +24,7 @@
     "dev": "npm run build && node tools/serve.mjs",
     "browser": "node tests/browser.mjs",
     "test:campaign": "node tests/campaign.mjs",
+    "benchmark:hardware": "node tools/hardware-benchmark.mjs",
     "audit-site": "node tests/site.mjs",
     "provenance": "node tools/dependencies.mjs",
     "test:ports": "node tests/ports.mjs",

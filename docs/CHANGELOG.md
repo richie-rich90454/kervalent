@@ -17,3 +17,7 @@ Added the twelve Journey scenarios, Survival, Sandbox and the UTC challenge. Add
 ## Presentation and testing
 
 Added a second pass over regional terrain, farm furrows, quarry yards and reef palms. Bridge movements use a cart model. Large forecasts can run in a worker. Browser tests check for duplicate control identifiers after clicks, an issue found while exercising the sound and label settings.
+
+## Release verification
+
+Added a repeatable five-minute hardware benchmark for a 48-island sandbox. It checks WebGL 2 renderer identity, animation callback cadence, callback p95, browser errors and heap growth. Chrome, Firefox and WebKit now run as fail-fast port checks in both CI workflows. Web Audio starts only when the browser exposes a supported audio context.
