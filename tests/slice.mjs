@@ -1,9 +1,9 @@
-import { chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import assert from 'node:assert/strict'
 import { mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 mkdirSync('tmp', { recursive: true })
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
+const browser = await launchChromium({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
 const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, offline: true })
 p.setDefaultTimeout(22000)
 const errors = []

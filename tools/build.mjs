@@ -43,7 +43,7 @@ const legal = ['three/LICENSE', '@fontsource/noto-sans/LICENSE', '@fontsource/fr
   .map((p) => p + '\n' + read('node_modules/' + p))
   .join('\n')
 const html =
-  '<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Kervalent · Shape geography. Alter civilization. Rewrite history.</title><meta name="description" content="Move islands, build bridges and change a civilization in this free 3D geography simulation. Play Kervalent offline or in your browser."><style>' +
+  '<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Kervalent · Shape geography. Alter civilization. Rewrite history.</title><meta name="description" content="Move islands, build bridges and change a civilization in this free 3D geography simulation. Play Kervalent offline or in your browser."><meta name="author" content="richie-rich90454"><style>' +
   css +
   read('src/base.css') +
   '</style><body><h1>Play Kervalent</h1><p>Move islands to create trade routes. This simulation uses JavaScript and WebGL 2.</p><script>' +

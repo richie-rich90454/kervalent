@@ -1,9 +1,9 @@
-import { chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import { pathToFileURL } from 'node:url'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 mkdirSync('tmp/views', { recursive: true })
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
+const browser = await launchChromium({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
 const url = pathToFileURL('dist/Kervalent.html').href
 const p = await browser.newPage({
   viewport: { width: 1120, height: 700 },

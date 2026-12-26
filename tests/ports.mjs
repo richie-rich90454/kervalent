@@ -1,4 +1,5 @@
 import { firefox, webkit, chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import { pathToFileURL } from 'node:url'
 import { mkdirSync, writeFileSync } from 'node:fs'
 mkdirSync('tmp', { recursive: true })
@@ -8,11 +9,12 @@ for (const engine of [firefox, webkit, chromium]) {
   let b
   try {
     const bin = key === 'webkit' && process.env.WEBKIT_BINARY
-    b = await engine.launch({
+    const options = {
       ...(bin ? { executablePath: bin } : {}),
       ...(key === 'chromium' ? { args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] } : {}),
       firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false },
-    })
+    }
+    b = await (key === 'chromium' ? launchChromium(options) : engine.launch(options))
     const p = await b.newPage({ viewport: { width: 980, height: 640 }, offline: key !== 'webkit' })
     p.setDefaultTimeout(18000)
     const errors = []

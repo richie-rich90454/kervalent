@@ -1,7 +1,20 @@
 {
   "name": "kervalent",
   "version": "1.0.0-pre.1",
+  "description": "A free, open-source 3D browser simulation game about moving islands, trade and civilization.",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "author": "richie-rich90454 (https://github.com/richie-rich90454)",
+  "homepage": "https://richie-rich90454.github.io/kervalent/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richie-rich90454/kervalent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/richie-rich90454/kervalent/issues"
+  },
   "type": "module",
   "license": "CC0-1.0",
   "scripts": {
@@ -10,7 +23,9 @@
     "build": "node tools/build.mjs",
     "dev": "npm run build && node tools/serve.mjs",
     "browser": "node tests/browser.mjs",
+    "test:campaign": "node tests/campaign.mjs",
     "audit-site": "node tests/site.mjs",
+    "provenance": "node tools/dependencies.mjs",
     "test:ports": "node tests/ports.mjs",
     "test:slice": "node tests/slice.mjs",
     "lighthouse": "node tests/lighthouse.mjs"
@@ -19,18 +34,18 @@
     "@fontsource/fraunces": "6.0.0",
     "@fontsource/noto-sans": "6.0.0",
     "spdx-license-list": "6.12.0",
-    "three": "0.180.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "@types/node": "24.19.5",
-    "@types/three": "0.180.0",
-    "esbuild": "0.25.12",
-    "fflate": "0.8.2",
-    "katex": "0.16.27",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "katex": "0.19.2",
     "lighthouse": "13.9.1",
-    "marked": "16.4.2",
-    "playwright": "1.56.1",
+    "marked": "18.4.4",
+    "playwright": "1.66.1",
     "prettier": "3.10.3",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   }
 }

@@ -6,11 +6,13 @@ Run the build with no site environment variables to get relative links and a sta
 
 ## Supply the deployment address
 
-For a known production location, set SITE_URL to its complete HTTPS base URL, including its subdirectory. Alternatively set SITE_ORIGIN to the origin and BASE_PATH to the absolute path beginning and ending in slashes. Build again. The generator rejects unexpected protocols, credentials, query strings and fragments. Verify the generated canonical URLs and sitemap against the actual host before making it public. If deploying to GitHub Pages, choose GitHub Actions in the repository’s Pages settings, review the environment approval rules and trigger the Pages workflow manually. No deploy occurs on a push.
+For a known production location, set SITE_URL to its complete HTTPS base URL, including its subdirectory. Alternatively set SITE_ORIGIN to the origin and BASE_PATH to the absolute path beginning and ending in slashes. Build again. The generator rejects unexpected protocols, credentials, query strings and fragments. The Pages workflow reads the configured GitHub Pages base URL, runs the full CI suite, builds with that URL, and deploys after every successful push to `main`. It can also be started from the Actions tab. In repository Settings → Pages, select GitHub Actions as the build and deployment source. Check the `github-pages` environment for approval rules if deployment waits for review.
 
 The play route contains the full offline engine. The home page is ordinary HTML with a responsive browser capture and a user-started film. The site has no SPA fallback. Preserve directory indexes, serve the 404 document with HTTP status 404 and use short validation intervals for HTML. Configure the host to negotiate the generated gzip files only when it can set Content-Encoding and Vary correctly. GitHub Pages controls its own caching. The mobile lab report was obtained from the included loopback server.
 
 The source archive can be downloaded from the site. It includes the selected media, verification code and documentation. It excludes development dependencies, temporary recordings and Git history. A separate repository package contains the history. Only publish source intended for public distribution.
+
+The homepage, playable game, guide, scenarios, engine, mathematics, developer notes, changelog, FAQ, download and licensing pages have distinct titles, descriptions, canonical URLs and social previews. The build generates JSON-LD, `robots.txt` and an XML sitemap for a configured public URL. The GitHub Pages workflow supplies its actual base URL so a project subdirectory is preserved. A local audit checks each route, metadata, internal resources, mobile overflow and the 404 response before deployment.
 
 ## Search Console and Bing
 

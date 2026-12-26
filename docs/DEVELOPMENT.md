@@ -4,17 +4,23 @@ Use Node.js 24 and npm. Start from the repository root. All runtime assets are b
 
 ```sh
 npm ci
+npm audit --audit-level=low
+npm run provenance
 npm run lint
 npm test
 npm run build
 npx playwright install chromium
+npm run test:slice
 npm run browser
-node tests/campaign.mjs
+npm run test:campaign
 npm run audit-site
+npm run build
 npm run dev
 ```
 
 Open the address printed by the local server. The default port is 4173. The build is static. An offline copy of the game opens by double-clicking the standalone HTML file. Development mode rebuilds on startup. Restart after editing.
+
+Playwright downloads Chromium for browser checks. If that download is unavailable but Chrome is already installed, set `KERVALENT_CHROME_PATH` to the Chrome executable before running the browser scripts. CI always uses the Playwright-managed Chromium build.
 
 ## Find the right module
 
@@ -47,7 +53,7 @@ The numerical suite exercises seeded worlds, capped dispatch, contact resolution
 
 ## Static hosting
 
-The distribution root contains the site, the game under play, a standalone download, media and a source archive. With no origin configured, links are relative and absolute search metadata is omitted. Supply SITE_ORIGIN with the actual HTTPS origin and BASE_PATH with a slash-delimited deployment path, or use SITE_URL for the full public base URL. Run the build again. The manual GitHub Pages workflow obtains the base URL from the Pages configuration action. Use the Pages settings to choose GitHub Actions as the publishing source before triggering it. Deployment is never needed for local play.
+The distribution root contains the site, the game under play, a standalone download, media and a source archive. With no origin configured, links are relative and absolute search metadata is omitted. Supply SITE_ORIGIN with the actual HTTPS origin and BASE_PATH with a slash-delimited deployment path, or use SITE_URL for the full public base URL. Run the build again. The GitHub Pages workflow obtains the base URL from the Pages configuration action and publishes successful builds of `main`. Choose GitHub Actions as the publishing source in Pages settings. Deployment is never needed for local play.
 
 ## Recover the repository history
 

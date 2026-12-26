@@ -50,12 +50,20 @@ for (const p of [
   'package-lock.json',
   'LICENSE',
   '.gitignore',
+  'CITATION.cff',
   ...fs.readdirSync('.').filter((p) => p.endsWith('.md')),
 ])
   sources[p] = fs.readFileSync(p)
 put('Kervalent-source.zip', zipSync(sources, { level: 3 }))
 const doc = (name) => {
-  const source = read('docs/' + name + '.md').replace(/^# .*\n/, '')
+  const source = read('docs/' + name + '.md')
+    .replace(/^# .*\n/, '')
+    .replace(
+      /\]\((ENGINE|MATHEMATICS|DEVELOPMENT)\.md\)/g,
+      (_, target) =>
+        '](../' + { ENGINE: 'engine', MATHEMATICS: 'mathematics', DEVELOPMENT: 'developers' }[target] + '/)',
+    )
+    .replace(/\]\(\.\.\/media\//g, '](../')
   return marked.parse(
     source.replace(
       /\$\$([\s\S]*?)\$\$/g,
@@ -170,6 +178,11 @@ const pages = {
 function meta(key, prefix) {
   const [label, title, desc] = pages[key],
     absolute = url && url + (key ? key + '/' : '')
+  const author = {
+    '@type': 'Person',
+    name: 'richie-rich90454',
+    url: 'https://github.com/richie-rich90454',
+  }
   const game = {
     '@type': ['VideoGame', 'SoftwareApplication'],
     name: 'Kervalent',
@@ -180,6 +193,7 @@ function meta(key, prefix) {
     isAccessibleForFree: true,
     genre: ['Simulation', 'Strategy'],
     description: pages[''][2],
+    author,
     ...(url ? { url: url + 'play/', image: url + 'harbor.jpg' } : {}),
   }
   const graph =
@@ -187,7 +201,7 @@ function meta(key, prefix) {
       ? [game]
       : key === ''
         ? [
-            { '@type': 'WebSite', name: 'Kervalent', ...(url ? { url } : {}) },
+            { '@type': 'WebSite', name: 'Kervalent', author, ...(url ? { url } : {}) },
             game,
             ...(url
               ? [
@@ -202,7 +216,7 @@ function meta(key, prefix) {
                 ]
               : []),
           ]
-        : [{ '@type': 'WebPage', name: title, description: desc, ...(url ? { url: absolute } : {}) }]
+        : [{ '@type': 'WebPage', name: title, description: desc, author, ...(url ? { url: absolute } : {}) }]
   if (key && key !== '404' && url)
     graph.push({
       '@type': 'BreadcrumbList',
@@ -211,7 +225,7 @@ function meta(key, prefix) {
         { '@type': 'ListItem', position: 2, name: label, item: absolute },
       ],
     })
-  return `<title>${title}</title><meta name="description" content="${desc}"><meta name="theme-color" content="#10333b"><link rel="icon" type="image/svg+xml" href="${prefix}mark.svg"><meta property="og:site_name" content="Kervalent"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}">${key === '404' ? '<meta name="robots" content="noindex">' : url ? `<link rel="canonical" href="${absolute}"><meta property="og:url" content="${absolute}"><meta property="og:image" content="${url}harbor.jpg"><meta name="twitter:image" content="${url}harbor.jpg"><meta property="og:image:alt" content="Two miniature shores connected by a timber bridge above blue water">` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`
+  return `<title>${title}</title><meta name="description" content="${desc}"><meta name="author" content="richie-rich90454"><meta name="theme-color" content="#10333b"><link rel="icon" type="image/svg+xml" href="${prefix}mark.svg"><meta property="og:site_name" content="Kervalent"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}">${key === '404' ? '<meta name="robots" content="noindex">' : url ? `<link rel="canonical" href="${absolute}"><meta property="og:url" content="${absolute}"><meta property="og:image" content="${url}harbor.jpg"><meta name="twitter:image" content="${url}harbor.jpg"><meta property="og:image:alt" content="Two miniature shores connected by a timber bridge above blue water">` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`
 }
 const cover =
   `<section class="cover"><div><div><div class="overline">A civilization simulation</div><h1>Kervalent</h1><h2>Shape geography.<br>Alter civilization.<br>Rewrite history.</h2><p>Drag a farming island toward a hungry port. Watch grain ships cross the gap, then decide whether to bind the two shores.</p><div class="actions"><a class="cta" href="play/">Play now &nbsp; →</a><a href="guide/">Read the field guide</a></div></div><img fetchpriority="high" width="1440" height="900" src="harbor.jpg" srcset="harbor-640.webp 640w, harbor-1080.webp 1080w, harbor-1440.webp 1440w" sizes="(max-width:860px) 90vw, 52vw" alt="A farming island bridged to a mountain port, with two sailboats heading out to sea"></div></section><section class="spread"><video controls playsinline preload="none" poster="crossing.jpg" width="1152" height="720" aria-label="Thirty-four seconds of gameplay"><source src="Kervalent-demo.mp4" type="video/mp4"><track kind="captions" src="demo.vtt" srclang="en" label="English"></video><div><div class="overline">The grain crossing</div><h2>Can you feed Cairn?</h2><p>Bring a farming island close enough to trade. Bind the shores against the tide, then watch the first cargo land. If the port falls short, rewind a week and try another arrangement.</p><a href="scenarios/">Explore the twelve journeys →</a></div></section><section class="spread"><div><div class="overline">Under the surface</div><h2>Every cargo has a destination.</h2><p>Shifting currents pull the islands apart. A storm closes a route. A mill has grain on order but none in storage. Follow the shortage through the books, or change the map and see what happens.</p><a href="engine/">Follow a shipment →</a></div><img loading="lazy" src="rain.jpg" alt="A developed archipelago in the rain, with the supply and weather indicators visible" width="1152" height="720"></section>`.replace(

@@ -407,9 +407,19 @@ function settings() {
 function guide() {
   modal(
     'Field guide',
-    '<p>' +
-      missions[w.cfg.level][2] +
-      '</p><h3>Move the shore</h3><p>Drag land or select a name and use the arrow keys. Move it close enough for a dashed shipping line. Gold marks a possible bridge. Bind (B) keeps a crossing open. Sever (X) lets it drift apart.</p><p>Rotate (R) turns the pier 30°. Face two piers toward one another to increase sea capacity. Anchor (A) locks both position and rotation. Use it again to release. An anchored shore loses 13% of route capacity to moorings.</p><h3>Read the tide</h3><p>Open Atlas to find hungry ports or exposed shores. Select a name to inspect stock, arrivals, labor and route limits. Local planners build with timber, tools and bricks. Storm damage shrinks capacity. Cargo already booked completes its trip even after a cut.</p><p>Use Forecast (F) before a move to compare it with waiting. History lets you seek, replay or branch from an earlier week. The flask opens the science workspace.</p><h3>Navigate</h3><p>Drag water to pan. Pinch or scroll to zoom. Right-drag or Shift-drag to orbit, or use Q and E. Home resets the view. M selects Move. Space pauses when focus is on the sea. Press I for this guide.</p><h3>Score</h3><p>10 per resident, 2 per delivered unit, up to 500 for food coverage and a cost of 25 per action. Journey and Daily cost 8 per week. Survival earns 25 per week. Final scores are rounded and floored at zero.</p>',
+    `<p>${missions[w.cfg.level][2]}</p>
+      <h3>Your first crossing</h3>
+      <p>Pause the clock. Select Solmere and drag it toward Cairn until a dashed route appears. Select Bind and choose Cairn. Resume at 1×, then inspect Cairn: inbound grain is promised cargo; landed grain is already available.</p>
+      <h3>Change the map</h3>
+      <p>Move (M) drags a shore. Rotate (R) turns its quay 30°. Anchor (A) stops drift; choose it again to release. Bind (B) builds a bridge to a nearby island. Sever (X) cuts one. A bridge holds a crossing open, but it does not guarantee a shipment. An anchored endpoint loses 13% of route capacity to moorings.</p>
+      <h3>Follow trade</h3>
+      <p>Production, local reserves, prices, travel cost and quay queues all affect deliveries. Open Atlas to compare Trade, Provisions, Weather and People. Select an island and choose Inspect port to compare each good’s store, inbound, price, production and landed amount. Cargo already booked finishes its trip after a bridge is cut.</p>
+      <h3>Plan and investigate</h3>
+      <p>Forecast (F) compares your next action with waiting across sampled weather paths. A range that crosses zero is uncertain, not a promise. History lets you seek, inspect, branch or undo. Saved worlds can export a seed or the full decision history. The flask opens six Observatory views.</p>
+      <h3>Choose a mode</h3>
+      <p>Journey has twelve objectives. Survival tests supply and population as storms grow. Sandbox lets you choose the world and change supplies, population and conditions. Daily World is a date-based challenge with a local best score.</p>
+      <h3>Navigate and adjust</h3>
+      <p>Drag open water to pan; scroll or pinch to zoom. Right-drag or Shift-drag to orbit, or press Q and E. Home resets the view. Arrow keys move a selected island; Shift with arrows pans. Space pauses when the sea has focus. Settings include reduced motion, high contrast, labels, graphics quality and separate sound levels. Press I to reopen this guide.</p>`,
   )
 }
 function sandbox(live = false) {

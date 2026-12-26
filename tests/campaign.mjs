@@ -1,9 +1,9 @@
-import { chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import { pathToFileURL } from 'node:url'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { config, VERSION, missions } from '../src/world.ts'
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
+const browser = await launchChromium({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
 const p = await browser.newPage({ viewport: { width: 960, height: 620 }, offline: true })
 const errors = []
 p.setDefaultTimeout(25000)

@@ -1,6 +1,6 @@
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
-import { chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import lighthouse from 'lighthouse'
 import fs from 'node:fs'
 const site = 'http://127.0.0.1:4312/Kervalent/'
@@ -10,7 +10,7 @@ execFileSync(process.execPath, ['tools/build.mjs'], { env })
 const server = spawn(process.execPath, ['tools/serve.mjs'], { env })
 await once(server.stdout, 'data')
 const results = []
-const browser = await chromium.launch({
+const browser = await launchChromium({
   args: ['--remote-debugging-port=9363', '--enable-unsafe-swiftshader'],
 })
 try {

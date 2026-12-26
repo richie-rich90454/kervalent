@@ -1,6 +1,6 @@
 # Contributing
 
-Begin with the developer guide and a local build. Keep simulation updates deterministic, keep renderer and audio state out of the numerical model, and document every change to a ledger or objective. Use a focused branch and a conventional commit such as fix, feat, test or docs followed by a concise description.
+Begin with the developer guide and a local build. Keep simulation updates deterministic, keep renderer and audio state out of the numerical model, and document every change to a ledger or objective. Use a focused branch and a conventional commit such as fix, feat, test or docs followed by a concise description. The project maintainer is [richie-rich90454](https://github.com/richie-rich90454).
 
 A contribution that changes behavior should include a reproduction on the preceding revision and a test on the changed revision. When a solver changes, compare a small case with an independent calculation and report residuals. A game-balance change should explain which decisions become more interesting. Include input and accessibility checks with interface changes.
 

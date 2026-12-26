@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Kervalent in your work, please cite this software."
+title: "Kervalent"
+authors:
+  - name: "richie-rich90454"
+version: "1.0.0-pre.1"
+license: "CC0-1.0"
+repository-code: "https://github.com/richie-rich90454/kervalent"
+url: "https://richie-rich90454.github.io/kervalent/"
+abstract: >-
+  A free, open-source browser simulation game about moving islands, trade,
+  settlements and civilization. The game can also run offline from one HTML file.
+keywords:
+  - browser game
+  - simulation
+  - strategy
+  - geography
+  - offline

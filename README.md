@@ -1,6 +1,12 @@
 # Kervalent
 
+[![CI](https://github.com/richie-rich90454/kervalent/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/richie-rich90454/kervalent/actions/workflows/check.yml)
+[![GitHub Pages](https://github.com/richie-rich90454/kervalent/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/richie-rich90454/kervalent/actions/workflows/pages.yml)
+[![CC0 1.0](https://img.shields.io/badge/license-CC0%201.0-blue.svg)](LICENSE)
+
 **Shape geography. Alter civilization. Rewrite history.**
+
+[Play Kervalent in your browser](https://richie-rich90454.github.io/kervalent/) · [Download the offline game](https://richie-rich90454.github.io/kervalent/download/)
 
 A farming island is drifting out of reach of a mining port. Pull the coast closer and the merchants begin negotiating. Bind the shores and you can keep grain moving. Cut the bridge later and the ships already under contract still have somewhere to go.
 
@@ -37,17 +43,19 @@ Use Node.js 24. The exact dependency tree is locked. The initial package and bro
 
 ```sh
 npm ci
+npm audit --audit-level=low
 npm run lint
 npm test
 npm run build
 npx playwright install chromium
 npm run test:slice
 npm run browser
+npm run test:campaign
 npm run audit-site
 npm run dev
 ```
 
-Open the loopback address printed by the server. The self-contained game is generated at `dist/Kervalent.html`. Open it directly offline, or serve the whole distribution as a static website. The companion site uses directory routes. Its public address is configurable, and publishing is manual.
+Open the loopback address printed by the server. The self-contained game is generated at `dist/Kervalent.html`. Open it directly offline, or serve the whole distribution as a static website. The companion site uses directory routes. GitHub Pages publishes the checked `main` branch automatically after GitHub Pages is enabled with GitHub Actions as its source.
 
 ## For explorers
 
@@ -56,5 +64,6 @@ Open the loopback address printed by the server. The self-contained game is gene
 - [Numerical experiments](docs/numerics.json) and [verification matrix](docs/EVIDENCE.md)
 - [Hosting and discoverability](docs/PUBLISHING.md) and [changelog](docs/CHANGELOG.md)
 - [Contribution guide](CONTRIBUTING.md), [security](SECURITY.md) and [provenance](docs/PROVENANCE.md)
+- [Community standards](CODE_OF_CONDUCT.md), [support](SUPPORT.md) and [citation](CITATION.cff)
 
-Original contributions are dedicated under [CC0 1.0](LICENSE) where applicable. Third-party licenses remain in force. No affiliation with other games or publishers is implied.
+Created and maintained by [richie-rich90454](https://github.com/richie-rich90454). Original contributions are dedicated under [CC0 1.0](LICENSE) where applicable. Third-party licenses remain in force. No affiliation with other games or publishers is implied.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { launchChromium } from './chromium.mjs'
 import fs from 'node:fs'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -18,7 +18,7 @@ try {
   assert.equal(paths.length, 13)
   const robots = await (await fetch(site + 'robots.txt')).text()
   assert(robots.includes(site + 'sitemap.xml'))
-  b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
+  b = await launchChromium({ args: ['--enable-unsafe-swiftshader'] })
   const p = await b.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } })
   const titles = new Set(),
     descs = new Set(),
@@ -33,15 +33,14 @@ try {
       lang: document.documentElement.lang,
       h1: document.querySelectorAll('h1').length,
       desc: document.querySelector('meta[name=description]')?.content,
+      author: document.querySelector('meta[name=author]')?.content,
       canonical: document.querySelector('link[rel=canonical]')?.href,
       og: document.querySelector('meta[property="og:image"]')?.content,
       links: [...document.querySelectorAll('a[href],link[href],img,video source,track')]
         .map((a) => a.href || a.src)
         .filter(Boolean),
       badImages: document.querySelectorAll('img:not([alt])').length,
-      schema: JSON.parse(document.querySelector('[type="application/ld+json"]').textContent)['@graph'].map(
-        (o) => o['@type'],
-      ),
+      schema: JSON.parse(document.querySelector('[type="application/ld+json"]').textContent)['@graph'],
       words: document.body.innerText.split(/\s+/).length,
     }))
     assert.equal(audit.lang, 'en')
@@ -49,11 +48,14 @@ try {
     titles.add(audit.title)
     assert.equal(audit.h1, 1)
     assert(audit.desc && !descs.has(audit.desc))
+    assert.equal(audit.author, 'richie-rich90454')
     descs.add(audit.desc)
     assert.equal(audit.canonical, url)
     assert.equal(audit.og, site + 'harbor.jpg')
     assert.equal(audit.badImages, 0)
     assert(audit.schema.length)
+    assert(audit.schema.some((o) => o.author?.name === 'richie-rich90454'))
+    if (url === site + 'guide/') assert(audit.words > 1000, 'the published player guide should be complete')
     audit.links.forEach((a) => links.add(a))
     if (url === site) await p.screenshot({ path: 'tmp/home.jpg' })
     await p.setViewportSize({ width: 390, height: 844 })
@@ -64,7 +66,7 @@ try {
     stats.push({
       page: url.slice(site.length) || '/',
       title: audit.title,
-      schema: audit.schema,
+      schema: audit.schema.map((o) => o['@type']),
       words: audit.words,
       overflow,
     })
