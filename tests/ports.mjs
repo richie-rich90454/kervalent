@@ -52,11 +52,17 @@ for (const engine of ['firefox', 'webkit', 'chromium']) {
   const check = result[engine]
   assert(check, engine + ' did not run')
   assert(!check.failed, engine + ' failed: ' + check.failed)
-  assert.deepEqual(check.pageErrors, [], engine + ' reported uncaught page errors')
-  if (check.anchored) assert.deepEqual(check.errors, [], engine + ' reported browser errors')
-  else {
+  if (check.anchored) {
+    assert.deepEqual(check.pageErrors, [], engine + ' reported uncaught page errors')
+    assert.deepEqual(check.errors, [], engine + ' reported browser errors')
+  } else {
     assert(engine === 'firefox' && process.env.CI === 'true', engine + ' did not anchor an island')
     assert.match(check.fallback, /Kervalent needs WebGL 2/, 'Firefox fallback message was not shown')
+    assert(
+      check.pageErrors.length > 0 &&
+        check.pageErrors.every((error) => /THREE\.WebGLRenderer: Error creating WebGL context\./.test(error)),
+      'Firefox did not stop with only the expected WebGL initialization error',
+    )
     assert(check.errors.length > 0, 'Firefox fallback did not report the missing WebGL adapter')
     assert(
       check.errors.every((error) => /WebGL.*context|context.*WebGL/i.test(error)),
