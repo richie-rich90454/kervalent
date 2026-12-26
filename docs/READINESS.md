@@ -28,7 +28,7 @@ The build runs directly in a WebGL 2 browser. Open Kervalent.html, drag Solmere 
 | Large-scene refinement | Replaying the same 48-island fixture at 960 × 620 reduced draw calls from 243 to 134 with 171,397 triangles in both measurements. The trailing mixed-workload frame interval changed from 137.40 to 86.27 ms. Host load varied. No 60 FPS claim is supported. |
 | Browser support | Chromium 141 and WebKit 26 rendered the game and accepted an anchor action. Chromium recovered from deliberate WebGL context loss. Firefox 142 could not create WebGL 2 here and displayed the fallback. |
 | Sound and film | Muted analyzer peak 0, unmuted sample 0.0080. Final H.264 video and AAC audio each last 34.000 seconds. Decoded audio peak −6.9 dBFS. A device listening session was unavailable. |
-| Website | A local subdirectory fixture passed checks for 13 primary pages, 25 linked resources, metadata, a generated sitemap, mobile widths, hosted gameplay and HTTP 404 behavior. |
+| Website | A local subdirectory fixture passed checks for 13 primary pages, 25 linked resources, metadata, a generated sitemap, mobile widths, hosted gameplay and HTTP 404 behavior. The live GitHub Pages homepage, guide, sitemap and robots.txt returned HTTP 200. |
 
 The results are from a Linux cloud environment with nine visible CPU threads, Node 24.24.0 and software WebGL. They do not describe a hardware-accelerated desktop, a specific tablet or the public internet.
 
@@ -40,7 +40,7 @@ The results are from a Linux cloud environment with nine visible CPU threads, No
 | Guide | 100 | 100 | 100 | 100 | 0.90 s | 0.0105 |
 | Mathematics | 100 | 100 | 100 | 100 | 1.20 s | 0.0345 |
 
-These are individual mobile lab runs on a local HTTP server. The first homepage test measured 3.46 seconds for LCP. Responsive WebP encodings reduced transfer size before the repeat. No public origin was provided. The portable build omits absolute canonical and sitemap entries until configured. No site was published and no search service was contacted for submission. The audit does not measure real-user Web Vitals, ranking, indexing or the frame rate of the 3D game.
+These are individual mobile lab runs on a local HTTP server. The first homepage test measured 3.46 seconds for LCP. Responsive WebP encodings reduced transfer size before the repeat. The production Pages build supplies its public origin for canonical URLs and the sitemap. The live homepage, guide, sitemap and robots.txt were checked on December 26, 2026. No search service was contacted for submission. The audit does not measure real-user Web Vitals, ranking, indexing or the frame rate of the 3D game.
 
 ## Why final approval is withheld
 
@@ -48,7 +48,7 @@ These are individual mobile lab runs on a local HTTP server. The first homepage 
 2. The software renderer fell short of the 60 FPS target. Representative hardware and Firefox gameplay still require verification. The physical tablet, listening and extended memory tests remain open.
 3. Automated witnesses show reachability. They cannot establish sustained enjoyment, long-horizon strategy balance, perceptual quality or exhaustive feature coverage. Additional device and human evaluation would be needed to make those claims.
 4. The simulation uses documented approximations. Weather is a transported scalar, mechanics are planar, small markets optimize one route per bid, and larger markets use a greedy fallback. No full-system convergence theorem, global welfare guarantee, physical calibration or exhaustive mesh proof is offered.
-5. A limited exact-name public search surfaced no material conflict. It did not establish trademark clearance or prove historical originality. The optional deployment workflow was prepared locally and has not run on GitHub.
+5. A limited exact-name public search surfaced no material conflict. It did not establish trademark clearance or prove historical originality. The GitHub Pages deployment is live and its workflow passed; neither result establishes trademark clearance or search ranking.
 
 ## Where to resume
 
