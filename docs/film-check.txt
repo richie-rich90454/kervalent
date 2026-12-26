@@ -1,0 +1,8 @@
+codec_name=h264
+width=1152
+height=720
+duration=34.000000
+codec_name=aac
+duration=34.000000
+[Parsed_volumedetect_0 @ 0x7f8f18003140] mean_volume: -24.4 dB
+[Parsed_volumedetect_0 @ 0x7f8f18003140] max_volume: -6.9 dB

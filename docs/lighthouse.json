@@ -1,0 +1,59 @@
+[
+  {
+    "route": "/",
+    "version": "13.9.1",
+    "form": "mobile",
+    "environment": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "largest-contentful-paint": 1879.297,
+      "cumulative-layout-shift": 0.00027025481851636915,
+      "total-blocking-time": 0,
+      "first-contentful-paint": 906.4455
+    },
+    "issues": []
+  },
+  {
+    "route": "guide/",
+    "version": "13.9.1",
+    "form": "mobile",
+    "environment": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "largest-contentful-paint": 902.9481000000001,
+      "cumulative-layout-shift": 0.010500092595828328,
+      "total-blocking-time": 0,
+      "first-contentful-paint": 902.9481000000001
+    },
+    "issues": []
+  },
+  {
+    "route": "mathematics/",
+    "version": "13.9.1",
+    "form": "mobile",
+    "environment": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "largest-contentful-paint": 1203.40125,
+      "cumulative-layout-shift": 0.03449074503177364,
+      "total-blocking-time": 0,
+      "first-contentful-paint": 1203.40125
+    },
+    "issues": []
+  }
+]

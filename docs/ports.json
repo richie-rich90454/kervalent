@@ -1,0 +1,19 @@
+{
+  "firefox": {
+    "version": "142.0.1",
+    "fallback": "Kervalent needs WebGL 2\n\nEnable hardware acceleration or reopen this file in a current browser with 3D graphics support.",
+    "errors": [
+      "Error creating WebGL context."
+    ]
+  },
+  "webkit": {
+    "version": "26.0",
+    "anchored": true,
+    "errors": []
+  },
+  "chromium": {
+    "version": "141.0.7390.37",
+    "anchored": true,
+    "errors": []
+  }
+}

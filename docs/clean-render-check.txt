@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 lint
+> tsc --noEmit && prettier --check src tests tools/*.mjs
+
+Checking formatting...
+All matched files use Prettier code style!
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 build
+> node tools/build.mjs
+
+13 primary pages, portable base
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 test:slice
+> node tests/slice.mjs
+
+Bound · 0/6 grain landed
+Web Audio peak 0.01988041028380394
+KERVALENT
+Passage complete
+
+4 weeks · 561 people · 24 goods delivered
+
+6077 points
+Next journey
+Restart
+Main menu
+Keep exploring

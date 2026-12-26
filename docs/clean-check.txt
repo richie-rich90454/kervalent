@@ -1,0 +1,130 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 lint
+> tsc --noEmit && prettier --check src tests tools/*.mjs
+
+Checking formatting...
+All matched files use Prettier code style!
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 build
+> node tools/build.mjs
+
+13 primary pages, portable base
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 test
+> node --experimental-strip-types tests/verify.ts
+
+{
+  version: '1.0.0-pre.1',
+  tests: 1000,
+  steps: 33690,
+  scenarios: [
+     4,  5, 12, 6, 8,
+    12,  8,  6, 5, 8,
+    10, 12
+  ],
+  fixtures: {
+    packingOptimum: 9,
+    exactComparisons: 120,
+    replay: true,
+    mass: true,
+    contact: true,
+    orderConvergence: [
+      0.0002731961616990741,
+      0.0001355137438214804,
+      0.00006748941037859613,
+      0.00003367828512601534,
+      0.00001682259275082032,
+      0.000008407165794310778
+    ],
+    laplacian: [ 1.550636724423634e-17, 1, 3 ],
+    resistance: [ 1, 1 ],
+    offDiagonal: 4.44001676214279e-16
+  },
+  worst: 1.5242349604704941e-9,
+  worstGap: 0.13966534244624573,
+  peaks: 2340,
+  forecastMs: 67.53135900000001,
+  stress: {
+    islands: 48,
+    towns: 120,
+    orders: 390,
+    waybills: 2340,
+    stepMeanMs: 15.08294235937501,
+    p95Ms: 21.38386999999966,
+    rssBytes: 291045376
+  },
+  elapsedSeconds: 11.481162827
+}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 test:slice
+> node tests/slice.mjs
+
+Bound · 0/6 grain landed
+Web Audio peak 0.014360097236931324
+KERVALENT
+Passage complete
+
+4 weeks · 561 people · 24 goods delivered
+
+6077 points
+Next journey
+Restart
+Main menu
+Keep exploring
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 audit-site
+> node tests/site.mjs
+
+Passed 13 pages, 25 linked resources, mobile widths, metadata, hosted play and 404
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kervalent@1.0.0-pre.1 lighthouse
+> node tests/lighthouse.mjs
+
+{
+  route: '/',
+  version: '13.9.1',
+  form: 'mobile',
+  environment: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36',
+  scores: { performance: 1, accessibility: 1, 'best-practices': 1, seo: 1 },
+  metrics: {
+    'largest-contentful-paint': 1879.297,
+    'cumulative-layout-shift': 0.00027025481851636915,
+    'total-blocking-time': 0,
+    'first-contentful-paint': 906.4455
+  },
+  issues: []
+}
+{
+  route: 'guide/',
+  version: '13.9.1',
+  form: 'mobile',
+  environment: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36',
+  scores: { performance: 1, accessibility: 1, 'best-practices': 1, seo: 1 },
+  metrics: {
+    'largest-contentful-paint': 902.9481000000001,
+    'cumulative-layout-shift': 0.010500092595828328,
+    'total-blocking-time': 0,
+    'first-contentful-paint': 902.9481000000001
+  },
+  issues: []
+}
+{
+  route: 'mathematics/',
+  version: '13.9.1',
+  form: 'mobile',
+  environment: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36',
+  scores: { performance: 1, accessibility: 1, 'best-practices': 1, seo: 1 },
+  metrics: {
+    'largest-contentful-paint': 1203.40125,
+    'cumulative-layout-shift': 0.03449074503177364,
+    'total-blocking-time': 0,
+    'first-contentful-paint': 1203.40125
+  },
+  issues: []
+}

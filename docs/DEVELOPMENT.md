@@ -1,0 +1,61 @@
+# Building Kervalent
+
+Use Node.js 24 and npm. Start from the repository root. All runtime assets are bundled locally. Development tools may need internet access during the initial install.
+
+```sh
+npm ci
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run browser
+node tests/campaign.mjs
+npm run audit-site
+npm run dev
+```
+
+Open the address printed by the local server. The default port is 4173. The build is static. An offline copy of the game opens by double-clicking the standalone HTML file. Development mode rebuilds on startup. Restart after editing.
+
+## Find the right module
+
+| Path | Responsibility |
+| --- | --- |
+| src/world.ts | State, names, definitions, initial conditions and seeded streams |
+| src/ocean.ts | Field transport, ecology, contact projection, actions and topology |
+| src/economy.ts | Production, household needs, routing, service, manifests and migration |
+| src/dispatch.ts | Small-market packing tableau and dual diagnostics |
+| src/sim.ts | Tick order, objectives, forecasts, graphs and diagnostics |
+| src/outlook.ts | Large-world forecasts in a bundled worker |
+| src/history.ts | Replay grammar, storage and reconstruction |
+| src/terrain.ts and src/view.ts | Colored meshes, camera, animated transport, water and layers |
+| src/sound.ts | Original Web Audio instruments, weather and mixing |
+| src/ui.ts, src/base.css and src/main.ts | Controls, accessibility, dialogs and orchestration |
+| src/analysis.ts | Observatory and port detail tables |
+| tools | Browser build, static publication files and capture scripts |
+
+A simulation step has no DOM or graphics dependencies. The frame accumulator takes fixed weeks at a nominal 1.8 seconds on 1×. Long frame contributions are bounded, so a slow device may advance less game time per real second. Visibility changes do not generate unobserved weeks. Rendering interpolates poses between model states. The large-world forecast worker receives a structured clone. Its source is bundled into the offline file, with inline execution available for small worlds.
+
+## Develop a scenario
+
+Start with an existing configuration and choose the initial island count, forcing, explanatory text and required streak. Edit the matching objective in the simulation module. Keep it a predicate of real state and give it a concise progress string. The seventh journey seeds a connection to break. Layout generation lives beside the initializer. Preserve nonintersection, ward counts and reproducible seeds.
+
+Add a legal action trace in the scenario tests. Commands must pass the same geography checks as a player action. Assert completion and deterministic save reconstruction. Any changes to replay semantics require a format or version change, a decision on old imports and updated documentation. Scenario packs can also be shared as Sandbox seed exports without changing code.
+
+## What is measured
+
+The numerical suite exercises seeded worlds, capped dispatch, contact resolution, a discrete diffusion mode, ledger residuals and replay. Its output goes to tmp/numerics.json. The browser suite opens the offline file, navigates game modes, validates controls and audio, and writes interaction measurements. These suites have different coverage. A successful build says little about scenario pacing or how a storm sounds.
+
+## Static hosting
+
+The distribution root contains the site, the game under play, a standalone download, media and a source archive. With no origin configured, links are relative and absolute search metadata is omitted. Supply SITE_ORIGIN with the actual HTTPS origin and BASE_PATH with a slash-delimited deployment path, or use SITE_URL for the full public base URL. Run the build again. The manual GitHub Pages workflow obtains the base URL from the Pages configuration action. Use the Pages settings to choose GitHub Actions as the publishing source before triggering it. Deployment is never needed for local play.
+
+## Recover the repository history
+
+The separate repository ZIP contains a Kervalent source directory and a Git bundle of all branches and annotated checkpoint tags. To recover the original commit graph, extract both and run the following from their parent directory.
+
+```sh
+git clone Kervalent-history.bundle Kervalent-restored
+git -C Kervalent-restored tag -n
+```
+
+The source directory is independently buildable. The smaller source download inside the site contains that same working tree without the history bundle.

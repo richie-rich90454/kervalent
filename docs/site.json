@@ -1,0 +1,145 @@
+{
+  "mode": "Local HTTP subdirectory fixture, JavaScript disabled",
+  "stats": [
+    {
+      "page": "/",
+      "title": "Kervalent · A free 3D geography and civilization game",
+      "schema": [
+        "WebSite",
+        [
+          "VideoGame",
+          "SoftwareApplication"
+        ],
+        "VideoObject"
+      ],
+      "words": 160,
+      "overflow": 0
+    },
+    {
+      "page": "play/",
+      "title": "Play Kervalent · Move the islands",
+      "schema": [
+        [
+          "VideoGame",
+          "SoftwareApplication"
+        ],
+        "BreadcrumbList"
+      ],
+      "words": 18,
+      "overflow": 0
+    },
+    {
+      "page": "about/",
+      "title": "The idea behind Kervalent",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 220,
+      "overflow": 0
+    },
+    {
+      "page": "guide/",
+      "title": "How to play Kervalent",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 964,
+      "overflow": 0
+    },
+    {
+      "page": "features/",
+      "title": "Four ways to shape an archipelago",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 174,
+      "overflow": 0
+    },
+    {
+      "page": "engine/",
+      "title": "Inside the simulation engine",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 464,
+      "overflow": 0
+    },
+    {
+      "page": "mathematics/",
+      "title": "Mathematics of a moving archipelago",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 5553,
+      "overflow": 0
+    },
+    {
+      "page": "developers/",
+      "title": "Build and extend Kervalent",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 605,
+      "overflow": 0
+    },
+    {
+      "page": "scenarios/",
+      "title": "Twelve journeys by sea",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 467,
+      "overflow": 0
+    },
+    {
+      "page": "changelog/",
+      "title": "Development log",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 184,
+      "overflow": 0
+    },
+    {
+      "page": "faq/",
+      "title": "Questions from the quay",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 253,
+      "overflow": 0
+    },
+    {
+      "page": "download/",
+      "title": "Take Kervalent offline",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 123,
+      "overflow": 0
+    },
+    {
+      "page": "license/",
+      "title": "Open source and credits",
+      "schema": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "words": 150,
+      "overflow": 0
+    }
+  ],
+  "links": 25,
+  "checked404": true,
+  "hostedPlay": true
+}

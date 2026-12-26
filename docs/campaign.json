@@ -1,0 +1,58 @@
+{
+  "reports": [
+    {
+      "goal": "The grain crossing",
+      "text": "Completed in week 4"
+    },
+    {
+      "goal": "A steady harbor",
+      "text": "Completed in week 5"
+    },
+    {
+      "goal": "Facing the wind",
+      "text": "Completed in week 12"
+    },
+    {
+      "goal": "The long road",
+      "text": "Completed in week 6"
+    },
+    {
+      "goal": "The bread line",
+      "text": "Completed in week 8"
+    },
+    {
+      "goal": "Three spans",
+      "text": "Completed in week 12"
+    },
+    {
+      "goal": "Cut the cord",
+      "text": "Completed in week 8"
+    },
+    {
+      "goal": "Shelter belt",
+      "text": "Completed in week 6"
+    },
+    {
+      "goal": "New roofs",
+      "text": "Completed in week 5"
+    },
+    {
+      "goal": "The iron road",
+      "text": "Completed in week 8"
+    },
+    {
+      "goal": "Two horizons",
+      "text": "Completed in week 10"
+    },
+    {
+      "goal": "The common sea",
+      "text": "Completed in week 12"
+    }
+  ],
+  "context": [
+    "Graphics interrupted. World paused.",
+    "Graphics restored. Press Play to resume."
+  ],
+  "runtime": "KERVALENT\nObservatory\nTrends\nTrade\nNetworks\nClimate\nLedger\nRuntime\nMeasure\tCurrent\nLast simulation step\t0.00 ms\nMean frame interval\t86.27 ms\n95th percentile\t250.00 ms\nDraw calls\t134\nTriangles\t171397\nGeometries\t135\nConstraint residual\t0.00e+0\nSmall-market LP bids\t0\nSimplex pivots\t0\nLP gap\t—\nPrimal / dual violation\t—\nMaximum utilization\t1.00\nWeather transport minimum weight\t≥ 0.418\n\nFrame measurements include browser scheduling. Use Forecast to estimate uncertainty for a proposed move.",
+  "errors": []
+}
