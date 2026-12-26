@@ -18,8 +18,9 @@ for (const engine of [firefox, webkit, chromium]) {
     b = await (key === 'chromium' ? launchChromium(options) : engine.launch(options))
     const p = await b.newPage({ viewport: { width: 980, height: 640 }, offline: key !== 'webkit' })
     p.setDefaultTimeout(18000)
-    const errors = []
-    p.on('pageerror', (e) => errors.push(e.message))
+    const errors = [],
+      pageErrors = []
+    p.on('pageerror', (e) => pageErrors.push(e.message))
     p.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text())
     })
@@ -31,8 +32,14 @@ for (const engine of [firefox, webkit, chromium]) {
       await p.click('#anchor')
       await p.screenshot({ path: 'tmp/' + key + '.png' })
       const info = await p.innerText('#inspect')
-      result[key] = { version: b.version(), anchored: info.includes('Anchored'), errors }
-    } else result[key] = { version: b.version(), fallback: (await p.innerText('body')).slice(0, 180), errors }
+      result[key] = { version: b.version(), anchored: info.includes('Anchored'), errors, pageErrors }
+    } else
+      result[key] = {
+        version: b.version(),
+        fallback: (await p.innerText('body')).slice(0, 180),
+        errors,
+        pageErrors,
+      }
   } catch (e) {
     result[key] = { failed: e.message.slice(0, 300) }
   } finally {
@@ -45,6 +52,15 @@ for (const engine of ['firefox', 'webkit', 'chromium']) {
   const check = result[engine]
   assert(check, engine + ' did not run')
   assert(!check.failed, engine + ' failed: ' + check.failed)
-  assert.equal(check.anchored, true, engine + ' did not anchor an island')
-  assert.deepEqual(check.errors, [], engine + ' reported browser errors')
+  assert.deepEqual(check.pageErrors, [], engine + ' reported uncaught page errors')
+  if (check.anchored) assert.deepEqual(check.errors, [], engine + ' reported browser errors')
+  else {
+    assert(engine === 'firefox' && process.env.CI === 'true', engine + ' did not anchor an island')
+    assert.match(check.fallback, /Kervalent needs WebGL 2/, 'Firefox fallback message was not shown')
+    assert(check.errors.length > 0, 'Firefox fallback did not report the missing WebGL adapter')
+    assert(
+      check.errors.every((error) => /WebGL.*context|context.*WebGL/i.test(error)),
+      'Firefox reported an unrelated console error',
+    )
+  }
 }
